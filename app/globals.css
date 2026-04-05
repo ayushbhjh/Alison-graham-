@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: 20 21 22;
+  --ivory: 244 241 234;
+  --mist: 233 228 217;
+  --accent: 159 148 123;
+  --line: 203 195 180;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: rgb(var(--ink));
+  background: linear-gradient(180deg, #f7f3eb 0%, #f2ede3 100%);
+  font-feature-settings: "liga" 1, "calt" 1;
+}
+
+::selection {
+  color: rgb(var(--ivory));
+  background: #2b3138;
+}
+
+@layer components {
+  .section-shell {
+    @apply border-b border-line/60 py-20 md:py-28;
+  }
+
+  .eyebrow {
+    @apply text-[0.7rem] uppercase tracking-[0.24em] text-accent;
+  }
+
+  .link-refined {
+    @apply inline-flex items-center gap-2 border-b border-ink pb-1 text-sm tracking-refined transition-colors duration-300 hover:text-accent hover:border-accent;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center border border-ink bg-ink px-6 py-3 text-xs uppercase tracking-[0.16em] text-ivory transition-colors duration-300 hover:bg-transparent hover:text-ink;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center border border-line bg-transparent px-6 py-3 text-xs uppercase tracking-[0.16em] text-ink transition-colors duration-300 hover:border-ink;
+  }
+}
